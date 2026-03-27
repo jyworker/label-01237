@@ -30,6 +30,17 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
     @Override
     @Transactional
     public String createBorrow(BorrowCreateDTO dto) {
+        // 参数非空校验
+        if (dto == null) {
+            throw new BusinessException("借阅请求参数不能为空");
+        }
+        if (dto.getMaterialId() == null) {
+            throw new BusinessException("资料ID不能为空");
+        }
+        if (dto.getBorrower() == null || dto.getBorrower().trim().isEmpty()) {
+            throw new BusinessException("借阅人不能为空");
+        }
+        
         // 1. 远程调用material_service校验库存并扣减
         R<Boolean> deductResult = materialFeignClient.deductStock(dto.getMaterialId());
         if (deductResult.getCode() != 200 || !Boolean.TRUE.equals(deductResult.getData())) {

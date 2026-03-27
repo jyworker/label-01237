@@ -31,6 +31,20 @@ public class TeachingMaterialServiceImpl extends ServiceImpl<TeachingMaterialMap
     @Override
     @Transactional
     public TeachingMaterial addMaterial(MaterialAddDTO dto) {
+        // 参数非空校验
+        if (dto == null) {
+            throw new BusinessException("资料新增请求参数不能为空");
+        }
+        if (dto.getMaterialName() == null || dto.getMaterialName().trim().isEmpty()) {
+            throw new BusinessException("资料名称不能为空");
+        }
+        if (dto.getMaterialSubject() == null || dto.getMaterialSubject().trim().isEmpty()) {
+            throw new BusinessException("资料科目不能为空");
+        }
+        if (dto.getStockCount() == null) {
+            throw new BusinessException("资料库存不能为空");
+        }
+        
         TeachingMaterial material = new TeachingMaterial();
         material.setMaterialName(dto.getMaterialName());
         material.setMaterialSubject(dto.getMaterialSubject());
