@@ -19,14 +19,20 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public R<?> handleValidException(MethodArgumentNotValidException e) {
-        String message = e.getBindingResult().getAllErrors().get(0).getDefaultMessage();
+        String message = "参数校验失败";
+        if (e.getBindingResult() != null && e.getBindingResult().getAllErrors() != null && !e.getBindingResult().getAllErrors().isEmpty()) {
+            message = e.getBindingResult().getAllErrors().get(0).getDefaultMessage();
+        }
         log.warn("参数校验失败: {}", message);
         return R.fail(400, message);
     }
 
     @ExceptionHandler(BindException.class)
     public R<?> handleBindException(BindException e) {
-        String message = e.getAllErrors().get(0).getDefaultMessage();
+        String message = "参数绑定失败";
+        if (e.getAllErrors() != null && !e.getAllErrors().isEmpty()) {
+            message = e.getAllErrors().get(0).getDefaultMessage();
+        }
         log.warn("参数绑定失败: {}", message);
         return R.fail(400, message);
     }
