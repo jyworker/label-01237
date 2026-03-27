@@ -1,0 +1,36 @@
+# Java / Maven
+backend/**/target/
+*.class
+*.jar
+# 保留 sentinel-dashboard jar（Docker 构建依赖）
+!backend/sentinel/sentinel-dashboard-1.8.6.jar
+*.war
+*.log
+*.iml
+.idea/
+.settings/
+.classpath
+.project
+.factorypath
+
+# Frontend
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-admin/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+
+# IDE
+.vscode/
+*.code-workspace
+
+# Env
+.env
+.env.local

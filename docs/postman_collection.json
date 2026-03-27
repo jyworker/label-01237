@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "书店教辅资料借阅管理系统 API",
+    "description": "Spring Cloud Alibaba 微服务教辅资料借阅管理系统完整API测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway_url",
+      "value": "http://localhost:9090"
+    }
+  ],
+  "item": [
+    {
+      "name": "教辅资料管理",
+      "item": [
+        {
+          "name": "1. 获取资料列表",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/material/list"
+          }
+        },
+        {
+          "name": "2. 根据ID获取资料",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/material/get/1"
+          }
+        },
+        {
+          "name": "3. 新增教辅资料",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/material/add",
+            "header": [
+              { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"materialName\": \"线性代数（第六版）\",\n  \"materialSubject\": \"数学\",\n  \"stockCount\": 25,\n  \"materialImage\": \"/covers/math.svg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "4. 修改教辅资料",
+          "request": {
+            "method": "PUT",
+            "url": "{{gateway_url}}/material/update",
+            "header": [
+              { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"materialName\": \"高等数学（第八版）\",\n  \"materialSubject\": \"数学\",\n  \"stockCount\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "5. 删除教辅资料",
+          "request": {
+            "method": "DELETE",
+            "url": "{{gateway_url}}/material/delete/6"
+          }
+        },
+        {
+          "name": "6. 扣减库存（内部接口）",
+          "request": {
+            "method": "PUT",
+            "url": "{{gateway_url}}/material/deductStock/1"
+          }
+        },
+        {
+          "name": "7. 库存补偿回滚（内部接口）",
+          "request": {
+            "method": "PUT",
+            "url": "{{gateway_url}}/material/rollbackStock/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "借阅记录管理",
+      "item": [
+        {
+          "name": "8. 创建借阅记录",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/borrow/create",
+            "header": [
+              { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"materialId\": 1,\n  \"borrower\": \"张三\"\n}"
+            }
+          }
+        },
+        {
+          "name": "9. 获取借阅详情（含格式化字符串）",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/borrow/detail/1"
+          }
+        },
+        {
+          "name": "10. 获取借阅列表",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/borrow/list"
+          }
+        }
+      ]
+    },
+    {
+      "name": "文件上传",
+      "item": [
+        {
+          "name": "11. 上传图片到MinIO",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/upload/image",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "基础设施验证",
+      "item": [
+        {
+          "name": "12. Nacos健康检查",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8848/nacos/"
+          }
+        },
+        {
+          "name": "13. Sentinel控制台",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8858/"
+          }
+        },
+        {
+          "name": "14. 前端页面",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/"
+          }
+        }
+      ]
+    }
+  ]
+}

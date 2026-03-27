@@ -1,0 +1,52 @@
+[
+  {
+    "resource": "GET:http://material-service/material/list",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 50,
+    "strategy": 0,
+    "controlBehavior": 0,
+    "clusterMode": false,
+    "comment": "教辅资料列表接口 - QPS限流50"
+  },
+  {
+    "resource": "GET:http://material-service/material/get/{id}",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 100,
+    "strategy": 0,
+    "controlBehavior": 0,
+    "clusterMode": false,
+    "comment": "教辅资料详情接口 - QPS限流100"
+  },
+  {
+    "resource": "POST:http://material-service/material/add",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 10,
+    "strategy": 0,
+    "controlBehavior": 0,
+    "clusterMode": false,
+    "comment": "新增教辅资料接口 - QPS限流10"
+  },
+  {
+    "resource": "PUT:http://material-service/material/deductStock/{id}",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 30,
+    "strategy": 0,
+    "controlBehavior": 0,
+    "clusterMode": false,
+    "comment": "库存扣减接口 - QPS限流30"
+  },
+  {
+    "resource": "POST:http://material-borrow-service/borrow/create",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 20,
+    "strategy": 0,
+    "controlBehavior": 0,
+    "clusterMode": false,
+    "comment": "创建借阅接口 - QPS限流20"
+  }
+]

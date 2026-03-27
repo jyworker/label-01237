@@ -1,0 +1,28 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: material-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_HOST:localhost}:8848
+        namespace: material_dev
+        group: material_group
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+      routes:
+        - id: material-service
+          uri: lb://material-service
+          predicates:
+            - Path=/material/**,/upload/**
+        - id: material-borrow-service
+          uri: lb://material-borrow-service
+          predicates:
+            - Path=/borrow/**
+
+logging:
+  level:
+    org.springframework.cloud.gateway: debug

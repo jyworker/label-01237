@@ -1,0 +1,21 @@
+[
+  {
+    "resource": "GET:http://material-service/material/list",
+    "grade": 0,
+    "count": 0.5,
+    "timeWindow": 10,
+    "minRequestAmount": 5,
+    "statIntervalMs": 1000,
+    "slowRatioThreshold": 0.5,
+    "comment": "教辅资料列表 - 慢调用比例熔断: 500ms阈值, 50%比例触发, 熔断10s"
+  },
+  {
+    "resource": "POST:http://material-borrow-service/borrow/create",
+    "grade": 1,
+    "count": 0.5,
+    "timeWindow": 15,
+    "minRequestAmount": 5,
+    "statIntervalMs": 1000,
+    "comment": "创建借阅 - 异常比例熔断: 50%异常率触发, 熔断15s"
+  }
+]
