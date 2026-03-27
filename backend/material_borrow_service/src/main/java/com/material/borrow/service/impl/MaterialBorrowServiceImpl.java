@@ -32,7 +32,7 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
     public String createBorrow(BorrowCreateDTO dto) {
         // 1. 远程调用material_service校验库存并扣减
         R<Boolean> deductResult = materialFeignClient.deductStock(dto.getMaterialId());
-        if (deductResult.getCode() != 200 || !Boolean.TRUE.equals(deductResult.getData())) {
+        if (deductResult == null || deductResult.getCode() != 200 || !Boolean.TRUE.equals(deductResult.getData())) {
             throw new BusinessException("库存不足或扣减失败，无法借阅");
         }
 
@@ -52,7 +52,7 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
             log.error("借阅记录插入失败，触发库存补偿回滚: materialId={}", dto.getMaterialId(), e);
             try {
                 R<Boolean> rollbackResult = materialFeignClient.rollbackStock(dto.getMaterialId());
-                if (rollbackResult.getCode() == 200 && Boolean.TRUE.equals(rollbackResult.getData())) {
+                if (rollbackResult != null && rollbackResult.getCode() == 200 && Boolean.TRUE.equals(rollbackResult.getData())) {
                     log.info("库存补偿回滚成功: materialId={}", dto.getMaterialId());
                 } else {
                     log.error("库存补偿回滚失败: materialId={}", dto.getMaterialId());
@@ -73,7 +73,7 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
 
         // 远程调用获取资料信息
         R<TeachingMaterial> materialResult = materialFeignClient.getMaterialById(borrow.getMaterialId());
-        if (materialResult.getCode() != 200 || materialResult.getData() == null) {
+        if (materialResult == null || materialResult.getCode() != 200 || materialResult.getData() == null) {
             throw new BusinessException("获取资料信息失败");
         }
 
@@ -100,7 +100,7 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
                 vo.setBorrowId(borrow.getId());
                 vo.setBorrower(borrow.getBorrower());
                 vo.setBorrowDate(borrow.getBorrowDate());
-                if (materialResult.getCode() == 200 && materialResult.getData() != null) {
+                if (materialResult != null && materialResult.getCode() == 200 && materialResult.getData() != null) {
                     vo.setMaterialName(materialResult.getData().getMaterialName());
                     vo.setStockCount(materialResult.getData().getStockCount());
                 } else {

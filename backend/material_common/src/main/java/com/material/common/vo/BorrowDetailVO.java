@@ -24,7 +24,10 @@ public class BorrowDetailVO implements Serializable {
     private String formatted;
 
     public String toFormatString() {
-        return borrowId + " - " + materialName + " - " + borrower + " - " + stockCount;
+        return (borrowId != null ? String.valueOf(borrowId) : "未知") + " - " + 
+               (materialName != null ? materialName : "未知") + " - " + 
+               (borrower != null ? borrower : "未知") + " - " + 
+               (stockCount != null ? String.valueOf(stockCount) : "0");
     }
 
     /**
