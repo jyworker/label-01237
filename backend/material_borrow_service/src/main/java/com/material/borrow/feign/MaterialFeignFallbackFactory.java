@@ -1,6 +1,6 @@
 package com.material.borrow.feign;
 
-import com.material.common.entity.TeachingMaterial;
+import com.material.common.bo.TeachingMaterialBO;
 import com.material.common.result.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -15,7 +15,7 @@ public class MaterialFeignFallbackFactory implements FallbackFactory<MaterialFei
         log.error("调用material-service失败: {}", cause.getMessage());
         return new MaterialFeignClient() {
             @Override
-            public R<TeachingMaterial> getMaterialById(Integer id) {
+            public R<TeachingMaterialBO> getMaterialById(Integer id) {
                 return R.fail("获取资料信息失败（服务降级）");
             }
 
