@@ -6,7 +6,7 @@ import com.material.borrow.mapper.MaterialBorrowMapper;
 import com.material.borrow.service.MaterialBorrowService;
 import com.material.common.dto.BorrowCreateDTO;
 import com.material.common.entity.MaterialBorrow;
-import com.material.common.entity.TeachingMaterial;
+import com.material.common.bo.TeachingMaterialBO;
 import com.material.common.exception.BusinessException;
 import com.material.common.result.R;
 import com.material.common.vo.BorrowDetailVO;
@@ -72,12 +72,12 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
         }
 
         // 远程调用获取资料信息
-        R<TeachingMaterial> materialResult = materialFeignClient.getMaterialById(borrow.getMaterialId());
+        R<TeachingMaterialBO> materialResult = materialFeignClient.getMaterialById(borrow.getMaterialId());
         if (materialResult.getCode() != 200 || materialResult.getData() == null) {
             throw new BusinessException("获取资料信息失败");
         }
 
-        TeachingMaterial material = materialResult.getData();
+        TeachingMaterialBO material = materialResult.getData();
         BorrowDetailVO vo = new BorrowDetailVO();
         vo.setBorrowId(borrow.getId());
         vo.setMaterialName(material.getMaterialName());
@@ -95,7 +95,7 @@ public class MaterialBorrowServiceImpl extends ServiceImpl<MaterialBorrowMapper,
         List<BorrowDetailVO> result = new ArrayList<>();
         for (MaterialBorrow borrow : borrows) {
             try {
-                R<TeachingMaterial> materialResult = materialFeignClient.getMaterialById(borrow.getMaterialId());
+                R<TeachingMaterialBO> materialResult = materialFeignClient.getMaterialById(borrow.getMaterialId());
                 BorrowDetailVO vo = new BorrowDetailVO();
                 vo.setBorrowId(borrow.getId());
                 vo.setBorrower(borrow.getBorrower());
