@@ -3,6 +3,7 @@ package com.material.service.service.impl;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.material.common.bo.TeachingMaterialBO;
 import com.material.common.dto.MaterialAddDTO;
 import com.material.common.dto.MaterialUpdateDTO;
 import com.material.common.entity.TeachingMaterial;
@@ -30,7 +31,7 @@ public class TeachingMaterialServiceImpl extends ServiceImpl<TeachingMaterialMap
 
     @Override
     @Transactional
-    public TeachingMaterial addMaterial(MaterialAddDTO dto) {
+    public TeachingMaterialBO addMaterial(MaterialAddDTO dto) {
         TeachingMaterial material = new TeachingMaterial();
         material.setMaterialName(dto.getMaterialName());
         material.setMaterialSubject(dto.getMaterialSubject());
@@ -39,7 +40,7 @@ public class TeachingMaterialServiceImpl extends ServiceImpl<TeachingMaterialMap
         save(material);
         log.info("新增教辅资料: id={}, name={}", material.getId(), material.getMaterialName());
         syncToRedis(material);
-        return material;
+        return convertToBO(material);
     }
 
     @Override
@@ -60,7 +61,7 @@ public class TeachingMaterialServiceImpl extends ServiceImpl<TeachingMaterialMap
 
     @Override
     @Transactional
-    public TeachingMaterial updateMaterial(MaterialUpdateDTO dto) {
+    public TeachingMaterialBO updateMaterial(MaterialUpdateDTO dto) {
         TeachingMaterial material = getById(dto.getId());
         if (material == null) {
             throw new BusinessException("资料不存在，id=" + dto.getId());
@@ -77,21 +78,23 @@ public class TeachingMaterialServiceImpl extends ServiceImpl<TeachingMaterialMap
         updateById(material);
         log.info("修改教辅资料: id={}, name={}", material.getId(), material.getMaterialName());
         syncToRedis(material);
-        return material;
+        return convertToBO(material);
     }
 
     @Override
-    public TeachingMaterial getMaterialById(Integer id) {
+    public TeachingMaterialBO getMaterialById(Integer id) {
         TeachingMaterial material = getById(id);
         if (material == null) {
             throw new BusinessException("资料不存在，id=" + id);
         }
-        return material;
+        return convertToBO(material);
     }
 
     @Override
-    public List<TeachingMaterial> listAll() {
-        return list();
+    public List<TeachingMaterialBO> listAll() {
+        return list().stream()
+                .map(this::convertToBO)
+                .toList();
     }
 
     @Override
