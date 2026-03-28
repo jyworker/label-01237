@@ -1,8 +1,8 @@
 package com.material.service.controller;
 
+import com.material.common.bo.TeachingMaterialBO;
 import com.material.common.dto.MaterialAddDTO;
 import com.material.common.dto.MaterialUpdateDTO;
-import com.material.common.entity.TeachingMaterial;
 import com.material.common.result.R;
 import com.material.service.service.TeachingMaterialService;
 import jakarta.validation.Valid;
@@ -20,13 +20,19 @@ public class MaterialController {
 
     private final TeachingMaterialService teachingMaterialService;
 
+    /**
+     * 新增教辅资料
+     */
     @PostMapping("/add")
-    public R<TeachingMaterial> add(@Valid @RequestBody MaterialAddDTO dto) {
+    public R<TeachingMaterialBO> add(@Valid @RequestBody MaterialAddDTO dto) {
         log.info("新增教辅资料请求: {}", dto);
-        TeachingMaterial material = teachingMaterialService.addMaterial(dto);
+        TeachingMaterialBO material = teachingMaterialService.addMaterial(dto);
         return R.ok("新增成功", material);
     }
 
+    /**
+     * 删除教辅资料
+     */
     @DeleteMapping("/delete/{id}")
     public R<Void> delete(@PathVariable("id") Integer id) {
         log.info("删除教辅资料请求: id={}", id);
@@ -34,22 +40,31 @@ public class MaterialController {
         return R.ok("删除成功", null);
     }
 
+    /**
+     * 修改教辅资料
+     */
     @PutMapping("/update")
-    public R<TeachingMaterial> update(@Valid @RequestBody MaterialUpdateDTO dto) {
+    public R<TeachingMaterialBO> update(@Valid @RequestBody MaterialUpdateDTO dto) {
         log.info("修改教辅资料请求: {}", dto);
-        TeachingMaterial material = teachingMaterialService.updateMaterial(dto);
+        TeachingMaterialBO material = teachingMaterialService.updateMaterial(dto);
         return R.ok("修改成功", material);
     }
 
+    /**
+     * 根据ID获取教辅资料
+     */
     @GetMapping("/get/{id}")
-    public R<TeachingMaterial> getById(@PathVariable("id") Integer id) {
-        TeachingMaterial material = teachingMaterialService.getMaterialById(id);
+    public R<TeachingMaterialBO> getById(@PathVariable("id") Integer id) {
+        TeachingMaterialBO material = teachingMaterialService.getMaterialById(id);
         return R.ok(material);
     }
 
+    /**
+     * 获取所有教辅资料列表
+     */
     @GetMapping("/list")
-    public R<List<TeachingMaterial>> list() {
-        List<TeachingMaterial> materials = teachingMaterialService.listAll();
+    public R<List<TeachingMaterialBO>> list() {
+        List<TeachingMaterialBO> materials = teachingMaterialService.listAll();
         return R.ok(materials);
     }
 
